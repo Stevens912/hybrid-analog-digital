@@ -12,7 +12,7 @@ import numpy as np
 from .metrics import BandSpectrum, fom2
 
 
-class SurrogateWDMObjective:
+class SurrogateDeviceObjective:
     """A smooth, deterministic two-band objective with a hidden target pattern."""
 
     def __init__(self, coarse_shape: tuple[int, int] = (25, 25)) -> None:

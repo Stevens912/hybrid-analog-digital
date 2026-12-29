@@ -9,11 +9,11 @@ from .atd import ATDDecision, ATDResult, analog_to_digital
 from .dbs import DBSResult, DBSSweep, direct_binary_search
 from .metrics import (
     BandSpectrum,
+    db_to_power,
     fom1,
     fom2,
     insertion_loss_db,
     power_to_db,
-    db_to_power,
 )
 from .pipeline import HybridResult, run_hybrid
 
@@ -26,6 +26,7 @@ __all__ = [
     "DBSResult",
     "DBSSweep",
     "HybridResult",
+    "__version__",
     "analog_to_digital",
     "db_to_power",
     "direct_binary_search",
@@ -34,6 +35,5 @@ __all__ = [
     "insertion_loss_db",
     "power_to_db",
     "run_hybrid",
-    "__version__",
 ]
 

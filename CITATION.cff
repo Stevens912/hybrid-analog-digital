@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated paper and this repository."
-title: "Hybrid analog-digital inverse design for a dual-band wavelength demultiplexer"
+title: "Hybrid Analog-Digital Inverse Design"
 type: software
 authors:
   - family-names: Deng
@@ -27,7 +27,43 @@ authors:
     given-names: Junwen
   - family-names: Chi
     given-names: Nan
-repository-code: "https://github.com/<organization>/<repository>"
+url: "https://ieeexplore.ieee.org/document/10495128"
+doi: 10.1109/JLT.2024.3386668
+preferred-citation:
+  type: article
+  title: "Inverse Design of a Wavelength (De)Multiplexer for 1.55- and 2-μm Wavebands by Using a Hybrid Analog-Digital Method"
+  authors:
+    - family-names: Deng
+      given-names: Xuyu
+    - family-names: Sun
+      given-names: Aolong
+    - family-names: Yi
+      given-names: Qiyuan
+    - family-names: Cheng
+      given-names: Guanglian
+    - family-names: Xing
+      given-names: Sizhe
+    - family-names: Shi
+      given-names: Jianyang
+    - family-names: Li
+      given-names: Ziwei
+    - family-names: Shen
+      given-names: Chao
+    - family-names: Zou
+      given-names: Yi
+    - family-names: Shen
+      given-names: Li
+    - family-names: Zhang
+      given-names: Junwen
+    - family-names: Chi
+      given-names: Nan
+  journal: "Journal of Lightwave Technology"
+  year: 2024
+  volume: 42
+  issue: 15
+  start: 5231
+  end: 5240
+  doi: 10.1109/JLT.2024.3386668
 keywords:
   - inverse design
   - silicon photonics

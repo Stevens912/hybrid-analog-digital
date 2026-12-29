@@ -7,16 +7,14 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from hybrid_wdm.io import save_pattern_csv, save_pattern_npy
-from hybrid_wdm.pipeline import run_hybrid
-from hybrid_wdm.surrogate import SurrogateWDMObjective
+from hybrid_analog_digital.io import save_pattern_csv, save_pattern_npy
+from hybrid_analog_digital.pipeline import run_hybrid
+from hybrid_analog_digital.surrogate import SurrogateDeviceObjective
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -34,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
-    objective = SurrogateWDMObjective(coarse_shape=(25, 25))
+    objective = SurrogateDeviceObjective(coarse_shape=(25, 25))
     analog = objective.analog_seed(block_shape=(6, 6), seed=args.seed)
     result = run_hybrid(
         analog=analog,

@@ -15,9 +15,9 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from hybrid_wdm.io import load_pattern, save_pattern_csv, save_pattern_npy
-from hybrid_wdm.metrics import fom2
-from hybrid_wdm.pipeline import run_hybrid
+from hybrid_analog_digital.io import load_pattern, save_pattern_csv, save_pattern_npy
+from hybrid_analog_digital.metrics import fom2
+from hybrid_analog_digital.pipeline import run_hybrid
 
 
 def _import_lumapi():
@@ -42,7 +42,7 @@ def _positive_power(raw: object) -> np.ndarray:
     return np.maximum(values, 0.0)
 
 
-class LumericalWDMObjective:
+class LumericalDualBandObjective:
     """Two-template FOM2 evaluator for a 25 x 25 material-state pattern."""
 
     def __init__(
@@ -128,7 +128,7 @@ class LumericalWDMObjective:
     def __call__(self, pattern: np.ndarray) -> float:
         array = np.asarray(pattern, dtype=np.uint8)
         if array.shape != (25, 25) or not np.all(np.isin(array, (0, 1))):
-            raise ValueError("LumericalWDMObjective expects a 25 x 25 binary pattern")
+            raise ValueError("LumericalDualBandObjective expects a 25 x 25 binary pattern")
         self._set_pattern(self.sims[0], array)
         self._set_pattern(self.sims[1], array)
         for sim in self.sims:
@@ -207,7 +207,7 @@ def run(args: argparse.Namespace) -> Path:
     initial = load_pattern(args.initial) if args.initial else None
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    objective = LumericalWDMObjective(
+    objective = LumericalDualBandObjective(
         args.template_1550.resolve(),
         args.template_2000.resolve(),
         analog=analog,

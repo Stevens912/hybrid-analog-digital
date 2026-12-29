@@ -1,6 +1,6 @@
 # Lumerical integration
 
-This directory provides the full-wave entry points. The simulator-independent package under `src/hybrid_wdm` remains the source of truth for ATD, DBS, objective functions, and validation tests.
+This directory provides the full-wave entry points for the paper's dual-band device example. The simulator-independent package under `src/hybrid_analog_digital` remains the source of truth for ATD, DBS, objective callbacks, and validation tests.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ python integrations/lumerical/topology_optimize.py \
   --max-iter 400
 ```
 
-The script loads the relative `WDM.lsf` in this directory, uses 21 points from 1500 to 1600 nm and 1950 to 2050 nm, and writes the `lumopt` history to the requested directory.
+The script loads the relative `base_device.lsf` in this directory, uses 21 points from 1500 to 1600 nm and 1950 to 2050 nm, and writes the `lumopt` history to the requested directory.
 
 ## ATD and DBS
 
@@ -37,8 +37,8 @@ The ATD and DBS runner expects an analog `.npz` or `.npy` array and two template
 python integrations/lumerical/run_atd_dbs.py \
   --analog /path/to/parameters_99.npz \
   --array-key eps \
-  --template-1550 /path/to/WDM_1550_model.fsp \
-  --template-2000 /path/to/WDM_2000_model.fsp \
+  --template-1550 /path/to/template_1550.fsp \
+  --template-2000 /path/to/template_2000.fsp \
   --output-dir runs/atd_dbs \
   --max-sweeps 400 \
   --relative-threshold 0.005
@@ -48,7 +48,7 @@ Some legacy topology files contain a 151 x 151 endpoint-extended array for a nom
 
 ## Interpretation of the result
 
-The Lumerical adapter reports a scalar FOM2. Recompute the spectra from the monitor arrays before quoting insertion loss, crosstalk, bandwidth, or fabrication robustness. Check the sign convention of the monitor transmission on the installed Lumerical version. The adapter converts a consistently negative monitor array to positive power, then applies the equations in `hybrid_wdm.metrics`.
+The Lumerical adapter reports a scalar FOM2 for the paper example. Recompute the spectra from the monitor arrays before quoting insertion loss, crosstalk, bandwidth, or fabrication robustness. Check the sign convention of the monitor transmission on the installed Lumerical version. The adapter converts a consistently negative monitor array to positive power, then applies the equations in `hybrid_analog_digital.metrics`.
 
 The FSP templates are deliberately external to this release. Keep a checksum and the Lumerical version with every full-wave run.
 

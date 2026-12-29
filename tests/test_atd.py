@@ -1,6 +1,6 @@
 import numpy as np
 
-from hybrid_wdm.atd import analog_to_digital
+from hybrid_analog_digital.atd import analog_to_digital
 
 
 def test_atd_selects_the_lower_cost_state_in_scan_order() -> None:

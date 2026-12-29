@@ -20,11 +20,11 @@ def _load_lumerical_packages():
     if api_path and api_path not in sys.path:
         sys.path.insert(0, api_path)
     try:
-        from lumopt.geometries.topology import TopologyOptimization3DLayered
-        from lumopt.utilities.load_lumerical_scripts import load_from_lsf
         from lumopt.figures_of_merit.modematch import ModeMatch
+        from lumopt.geometries.topology import TopologyOptimization3DLayered
         from lumopt.optimization import Optimization
         from lumopt.optimizers.generic_optimizers import ScipyOptimizers
+        from lumopt.utilities.load_lumerical_scripts import load_from_lsf
         from lumopt.utilities.wavelengths import Wavelengths
     except ImportError as exc:
         raise RuntimeError(
@@ -64,7 +64,7 @@ def run(args: argparse.Namespace) -> Path:
     np.random.seed(args.seed)
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    base_script_path = Path(__file__).with_name("WDM.lsf")
+    base_script_path = Path(__file__).with_name("base_device.lsf")
 
     size_x_nm = 3000.0
     size_y_nm = 3000.0

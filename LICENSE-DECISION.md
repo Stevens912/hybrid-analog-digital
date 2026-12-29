@@ -1,6 +1,6 @@
 # License decision before public release
 
-The source archive does not contain a software license, and the associated manuscript lists multiple authors and institutions. A public repository needs an explicit decision from the rights holders.
+The source archive does not contain a software license, and the associated paper lists multiple authors and institutions. A public repository for this general inverse-design framework needs an explicit decision from the rights holders.
 
 ## Recommended default
 

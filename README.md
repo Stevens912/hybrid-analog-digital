@@ -1,6 +1,6 @@
-# Hybrid analog-digital inverse design for a dual-band WDM
+# Hybrid Analog-Digital Inverse Design
 
-Reusable Python components for the hybrid analog-digital workflow used to design a compact silicon wavelength (de)multiplexer for the 1.55 and 2 um bands.
+Reusable Python components for a hybrid analog-digital inverse-design workflow. The core accepts a simulator-defined objective, so the same ATD and DBS stages can be applied to wavelength filters, splitters, mode converters, polarization devices, and other binary photonic structures. The supplied paper case is a compact silicon wavelength (de)multiplexer for the 1.55 and 2 um bands.
 
 The release has two execution levels.
 
@@ -40,7 +40,7 @@ FOM1 = (1 - mean(T1550)) + (1 - mean(T2000))
 FOM2 = FOM1 + 3 * (mean(CT1550) + mean(CT2000))
 ```
 
-The `hybrid_wdm.metrics` module implements these equations and converts measured dB values before evaluation.
+The `hybrid_analog_digital.metrics` module implements these paper-specific equations and converts measured dB values before evaluation. The ATD, DBS, and pipeline modules are objective-agnostic.
 
 ## Reference configuration
 
@@ -56,8 +56,8 @@ See [`integrations/lumerical/README.md`](integrations/lumerical/README.md). The 
 python integrations/lumerical/topology_optimize.py --output-dir runs/to
 python integrations/lumerical/run_atd_dbs.py \
   --analog /path/to/parameters_99.npz \
-  --template-1550 /path/to/WDM_1550_model.fsp \
-  --template-2000 /path/to/WDM_2000_model.fsp \
+  --template-1550 /path/to/template_1550.fsp \
+  --template-2000 /path/to/template_2000.fsp \
   --output-dir runs/atd_dbs
 ```
 
@@ -83,7 +83,7 @@ The original archive contains exploratory runs, duplicate scripts, absolute Wind
 
 ## Citation
 
-Please cite the associated paper and this software release. A machine-readable author list is provided in [`CITATION.cff`](CITATION.cff). The paper title is *Inverse design of a wavelength (de)multiplexer for 1.55- and 2-µm wavebands by using a hybrid analog-digital method*.
+Please cite this software and the associated paper. A machine-readable citation is provided in [`CITATION.cff`](CITATION.cff). The paper is X. Deng et al., “Inverse Design of a Wavelength (De)Multiplexer for 1.55- and 2-μm Wavebands by Using a Hybrid Analog-Digital Method,” *Journal of Lightwave Technology*, vol. 42, no. 15, pp. 5231–5240, 2024, doi: [10.1109/JLT.2024.3386668](https://doi.org/10.1109/JLT.2024.3386668).
 
 ## License decision
 

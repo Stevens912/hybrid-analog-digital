@@ -17,6 +17,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install package
         run: python -m pip install -e ".[dev]"
-      - name: Run tests
-        run: python -m pytest
+      - name: Lint
+        run: python -m ruff check --no-cache src tests examples integrations scripts
+      - name: Run release checks
+        run: python scripts/validate_release.py
 

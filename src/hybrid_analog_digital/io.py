@@ -47,7 +47,7 @@ def load_pattern(path: str | Path, array_key: str | None = None) -> np.ndarray:
         raise ValueError(f"unsupported pattern file type: {source.suffix}")
     array = np.asarray(array)
     if array.ndim == 1:
-        side = int(round(np.sqrt(array.size)))
+        side = round(float(np.sqrt(array.size)))
         if side * side != array.size:
             raise ValueError("one-dimensional pattern length is not a perfect square")
         array = array.reshape(side, side)

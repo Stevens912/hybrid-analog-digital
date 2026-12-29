@@ -1,18 +1,19 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hybrid-analog-digital-wdm"
+name = "hybrid-analog-digital"
 version = "0.1.0"
-description = "Reusable analog-to-digital and direct-binary-search components for wavelength-demultiplexer inverse design"
+description = "Reusable hybrid analog-digital components for photonic inverse design"
 readme = "README.md"
 requires-python = ">=3.10"
+license-files = []
 dependencies = ["numpy>=1.24"]
 authors = [
   {name = "Xuyu Deng and collaborators"}
 ]
-keywords = ["inverse design", "silicon photonics", "wavelength demultiplexer", "direct binary search"]
+keywords = ["inverse design", "silicon photonics", "analog-to-digital conversion", "direct binary search"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",

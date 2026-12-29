@@ -6,8 +6,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .atd import ATDResult, Objective as ATDObjective, ObjectiveWithMask, ScanOrder, analog_to_digital
-from .dbs import DBSResult, Objective as DBSObjective, direct_binary_search
+from .atd import ATDResult, ObjectiveWithMask, ScanOrder, analog_to_digital
+from .atd import Objective as ATDObjective
+from .dbs import DBSResult, direct_binary_search
 
 
 @dataclass(frozen=True)

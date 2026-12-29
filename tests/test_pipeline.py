@@ -1,6 +1,6 @@
 import numpy as np
 
-from hybrid_wdm.pipeline import run_hybrid
+from hybrid_analog_digital.pipeline import run_hybrid
 
 
 def test_pipeline_connects_atd_to_dbs() -> None:

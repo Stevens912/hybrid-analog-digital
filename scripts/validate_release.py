@@ -10,7 +10,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,7 +30,7 @@ def main() -> None:
         check=True,
         env=environment,
     )
-    output_dir = Path(tempfile.mkdtemp(prefix="hybrid_wdm_validation_"))
+    output_dir = Path(tempfile.mkdtemp(prefix="hybrid_analog_digital_validation_"))
     subprocess.run(
         [sys.executable, "examples/offline_demo.py", "--output-dir", str(output_dir), "--max-sweeps", "8"],
         cwd=ROOT,

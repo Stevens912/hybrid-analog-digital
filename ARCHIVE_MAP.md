@@ -2,6 +2,8 @@
 
 The original project folder contains several generations of scripts and simulation outputs. The release uses the following sources as its reference.
 
+The `WDM` strings in this table are historical archive filenames. The public package name, import path, and reusable API use `Hybrid Analog-Digital` terminology because the workflow is intended for multiple photonic device classes.
+
 | Release item | Archive source | Reason |
 | --- | --- | --- |
 | 3 x 3 topology setup | `Topological_Optimization/3x3-new-not-orginal_only_for_T/WDM.py` | Uses a 3 x 3 um design region and 1.2 um output spacing |

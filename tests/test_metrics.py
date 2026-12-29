@@ -1,6 +1,12 @@
 import numpy as np
 
-from hybrid_wdm.metrics import BandSpectrum, db_to_power, fom1, fom2, insertion_loss_db
+from hybrid_analog_digital.metrics import (
+    BandSpectrum,
+    db_to_power,
+    fom1,
+    fom2,
+    insertion_loss_db,
+)
 
 
 def test_fom_formulas_use_linear_power_means() -> None:

@@ -1,6 +1,6 @@
 import numpy as np
 
-from hybrid_wdm.dbs import direct_binary_search
+from hybrid_analog_digital.dbs import direct_binary_search
 
 
 def test_dbs_reduces_a_binary_hamming_objective() -> None:
