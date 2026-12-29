@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the associated paper and this repository."
 title: "Hybrid Analog-Digital Inverse Design"
 type: software
+version: 0.1.0
+license: MIT
 authors:
   - family-names: Deng
     given-names: Xuyu
@@ -27,7 +29,8 @@ authors:
     given-names: Junwen
   - family-names: Chi
     given-names: Nan
-url: "https://ieeexplore.ieee.org/document/10495128"
+url: "https://github.com/Stevens912/hybrid-analog-digital"
+repository-code: "https://github.com/Stevens912/hybrid-analog-digital"
 doi: 10.1109/JLT.2024.3386668
 preferred-citation:
   type: article

@@ -30,3 +30,7 @@ python -m pytest
 
 当前 CI 验证公式、ATD/DBS 逻辑、扫描顺序可重复性和离线端到端流程。三维 FDTD、制造版图和实验 BER 需要在外部软件和实验数据可用时单独验证。具体证据边界和已发现的旧脚本问题见 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)。
 
+## 许可证
+
+本仓库的源代码采用 MIT 许可证，完整条款见 [`LICENSE`](LICENSE)。Lumerical 工程文件、商业软件资产、原始测量数据和其他第三方材料不包含在本授权范围内。
+

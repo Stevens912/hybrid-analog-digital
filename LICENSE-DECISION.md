@@ -1,19 +1,12 @@
-# License decision before public release
+# License decision
 
-The source archive does not contain a software license, and the associated paper lists multiple authors and institutions. A public repository for this general inverse-design framework needs an explicit decision from the rights holders.
+The project owner has confirmed that the cleaned source code may be released under the MIT License.
 
-## Recommended default
+## Selected license
 
-MIT is a practical default for the simulator-independent code in this release. It maximizes reuse in research code, teaching, and downstream design workflows.
+MIT applies to the new simulator-independent source release. It permits reuse in research code, teaching, and downstream design workflows while requiring preservation of the copyright and permission notices.
 
-## Approval item
+## Scope
 
-Before publishing the repository, the authors or the project owner should confirm all of the following.
-
-- The listed authors and institutions permit public redistribution of the cleaned source code.
-- The MIT license applies to the new release files only.
-- Lumerical, `lumopt`, SPLayout, FSP projects, figures, and measured data keep their own upstream or project-specific rights.
-- The placeholder repository URL in `CITATION.cff` is replaced with the real URL.
-
-Until that decision is recorded, the release is ready for review and internal testing. It should not be presented as a fully licensed public package.
+The license covers the source files in this repository. Lumerical, `lumopt`, SPLayout, FSP projects, figures, measured data, and other third-party assets retain their own upstream or project-specific rights. Those assets are excluded from this release unless separately authorized.
 

@@ -85,7 +85,7 @@ The original archive contains exploratory runs, duplicate scripts, absolute Wind
 
 Please cite this software and the associated paper. A machine-readable citation is provided in [`CITATION.cff`](CITATION.cff). The paper is X. Deng et al., “Inverse Design of a Wavelength (De)Multiplexer for 1.55- and 2-μm Wavebands by Using a Hybrid Analog-Digital Method,” *Journal of Lightwave Technology*, vol. 42, no. 15, pp. 5231–5240, 2024, doi: [10.1109/JLT.2024.3386668](https://doi.org/10.1109/JLT.2024.3386668).
 
-## License decision
+## License
 
-The source archive has no explicit software license and the paper has multiple authors. [`LICENSE-DECISION.md`](LICENSE-DECISION.md) records the recommended permissive license and the approval item that should be settled before a public GitHub repository is announced.
+This repository is released under the MIT License. See [`LICENSE`](LICENSE) for the complete terms. The license covers the source files in this repository. Lumerical projects, proprietary simulator assets, raw measurements, and other third-party materials are excluded unless their own rights permit redistribution.
 
