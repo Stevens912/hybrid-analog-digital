@@ -17,6 +17,8 @@ from .metrics import (
 )
 from .pipeline import HybridResult, run_hybrid
 
+__version__ = "0.1.0"
+
 __all__ = [
     "ATDDecision",
     "ATDResult",
@@ -32,5 +34,6 @@ __all__ = [
     "insertion_loss_db",
     "power_to_db",
     "run_hybrid",
+    "__version__",
 ]
 
