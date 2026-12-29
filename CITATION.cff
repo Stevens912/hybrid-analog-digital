@@ -31,7 +31,6 @@ authors:
     given-names: Nan
 url: "https://github.com/Stevens912/hybrid-analog-digital"
 repository-code: "https://github.com/Stevens912/hybrid-analog-digital"
-doi: 10.1109/JLT.2024.3386668
 preferred-citation:
   type: article
   title: "Inverse Design of a Wavelength (De)Multiplexer for 1.55- and 2-μm Wavebands by Using a Hybrid Analog-Digital Method"
@@ -69,7 +68,10 @@ preferred-citation:
   doi: 10.1109/JLT.2024.3386668
 keywords:
   - inverse design
+  - photonic topology optimization
+  - analog-to-digital conversion
   - silicon photonics
+  - binary photonic design
   - wavelength demultiplexer
   - direct binary search
 
