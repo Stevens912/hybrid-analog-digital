@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hybrid-analog-digital"
 version = "0.2.0"
-description = "Reusable hybrid analog-digital components for photonic inverse design"
+description = "Simulator-agnostic ATD and DBS components for photonic topology optimization"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

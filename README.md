@@ -4,7 +4,11 @@
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Paper DOI](https://img.shields.io/badge/DOI-10.1109%2FJLT.2024.3386668-blue.svg)](https://doi.org/10.1109/JLT.2024.3386668)
 
-Reusable Python components for a hybrid analog-digital inverse-design workflow. The core accepts a simulator-defined objective, so the same ATD and DBS stages can be applied to wavelength filters, splitters, mode converters, polarization devices, and other binary photonic structures. The supplied paper case is a compact silicon wavelength (de)multiplexer for the 1.55 and 2 um bands.
+![Hybrid Analog-Digital workflow](docs/algorithm_overview.svg)
+
+Simulator-agnostic Python components for photonic topology optimization. The framework converts a continuous analog layout into manufacturable binary pixels with analog-to-digital conversion (ATD), then refines the pattern with direct binary search (DBS). A simulator-defined objective keeps the same core usable for wavelength filters, splitters, mode converters, polarization devices, and other binary photonic structures. The supplied paper case is a compact silicon wavelength (de)multiplexer for the 1.55 and 2 um bands.
+
+The reusable core is independent of any one device or full-wave solver. Lumerical is provided as one adapter, while another solver can be connected through the same objective callback.
 
 The simulator-independent package supports Python 3.10 and newer. NumPy is the only runtime dependency.
 

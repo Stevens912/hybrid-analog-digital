@@ -3,7 +3,11 @@
 [![CI](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml/badge.svg)](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
-这个发布版把原始研究归档中的核心算法整理成可拓展的 Python 包，覆盖连续图案到二值像素的模拟-数字转换（ATD）、直接二值搜索（DBS）、目标函数回调、指标计算以及一个不依赖商业软件的离线冒烟测试。核心 ATD、DBS 和 pipeline 不绑定某一种器件，论文中的双波段波分复用器只是一个参考案例。
+![Hybrid Analog-Digital 工作流](docs/algorithm_overview.svg)
+
+这是一个与仿真器无关的光子器件拓扑优化 Python 框架。它先用模拟-数字转换（ATD）把连续模拟版图转换为可制造的二值像素，再用直接二值搜索（DBS）逐像素优化。只要提供器件仿真器的目标函数，同一套核心代码就可以用于波长滤波器、分束器、模式转换器、偏振器件和其他二值光子结构。论文中的 1.55 和 2 μm 双波段波长（解）复用器只是一个参考案例。
+
+核心代码不绑定某一种器件或全波求解器。仓库提供 Lumerical 适配器，也可以通过同一个目标函数接口接入其他求解器。
 
 模拟器无关的核心包支持 Python 3.10 及以上版本，运行时只依赖 NumPy。
 
