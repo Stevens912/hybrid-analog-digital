@@ -1,0 +1,38 @@
+{
+  "device": {
+    "platform": "220 nm SOI",
+    "design_region_um": [3.0, 3.0],
+    "to_grid_nm": 20,
+    "digital_pixel_nm": 120,
+    "to_grid_points": [150, 150],
+    "digital_grid_points": [25, 25],
+    "input_output_waveguide_width_um": 0.5,
+    "output_center_spacing_um": 1.2,
+    "n_si": 3.46,
+    "n_sio2": 1.441
+  },
+  "bands": {
+    "band_1550_nm": [1500, 1600],
+    "band_2000_nm": [1950, 2050],
+    "sample_count": 21
+  },
+  "objective": {
+    "fom1": "(1 - mean(T1550)) + (1 - mean(T2000))",
+    "fom2": "fom1 + 3 * (mean(CT1550) + mean(CT2000))",
+    "crosstalk_weight": 3.0
+  },
+  "optimization": {
+    "filter_radius_nm": 100,
+    "initial_heaviside_beta": 1.0,
+    "heaviside_beta_factor": 1.2,
+    "atd_scan_order": "row-major",
+    "dbs_scan_order": "column-major",
+    "dbs_relative_threshold": 0.005,
+    "dbs_max_sweeps": 400
+  },
+  "material_state_convention": {
+    "0": "Si",
+    "1": "SiO2"
+  }
+}
+

@@ -1,0 +1,54 @@
+# Lumerical integration
+
+This directory provides the full-wave entry points. The simulator-independent package under `src/hybrid_wdm` remains the source of truth for ATD, DBS, objective functions, and validation tests.
+
+## Requirements
+
+- Lumerical FDTD with a working Python API
+- A compatible `lumopt` installation
+- Two local FSP templates for the 1550 nm and 2000 nm bands
+- Enough memory and licensed solver capacity for repeated 3-D simulations
+
+Set the API path before starting a run.
+
+```powershell
+$env:LUMERICAL_API_PATH = 'C:\Program Files\Lumerical\v202\api\python'
+```
+
+The exact path depends on the local Lumerical installation. `lumopt` may be shipped with the installation rather than installed from PyPI.
+
+## Topological optimization
+
+```bash
+python integrations/lumerical/topology_optimize.py \
+  --output-dir runs/to \
+  --seed 7 \
+  --filter-radius-nm 100 \
+  --max-iter 400
+```
+
+The script loads the relative `WDM.lsf` in this directory, uses 21 points from 1500 to 1600 nm and 1950 to 2050 nm, and writes the `lumopt` history to the requested directory.
+
+## ATD and DBS
+
+The ATD and DBS runner expects an analog `.npz` or `.npy` array and two templates that contain the waveguides, sources, monitors named `fom1` and `fom2`, and a valid 3-D FDTD region.
+
+```bash
+python integrations/lumerical/run_atd_dbs.py \
+  --analog /path/to/parameters_99.npz \
+  --array-key eps \
+  --template-1550 /path/to/WDM_1550_model.fsp \
+  --template-2000 /path/to/WDM_2000_model.fsp \
+  --output-dir runs/atd_dbs \
+  --max-sweeps 400 \
+  --relative-threshold 0.005
+```
+
+Some legacy topology files contain a 151 x 151 endpoint-extended array for a nominal 150 x 150, 20 nm region. The runner crops a single endpoint row or column and records the input path in `run_metadata.json`. It raises an error for any other shape so that a silent reshape cannot change the design.
+
+## Interpretation of the result
+
+The Lumerical adapter reports a scalar FOM2. Recompute the spectra from the monitor arrays before quoting insertion loss, crosstalk, bandwidth, or fabrication robustness. Check the sign convention of the monitor transmission on the installed Lumerical version. The adapter converts a consistently negative monitor array to positive power, then applies the equations in `hybrid_wdm.metrics`.
+
+The FSP templates are deliberately external to this release. Keep a checksum and the Lumerical version with every full-wave run.
+

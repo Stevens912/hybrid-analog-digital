@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper and this repository."
+title: "Hybrid analog-digital inverse design for a dual-band wavelength demultiplexer"
+type: software
+authors:
+  - family-names: Deng
+    given-names: Xuyu
+  - family-names: Sun
+    given-names: Aolong
+  - family-names: Yi
+    given-names: Qiyuan
+  - family-names: Cheng
+    given-names: Guanglian
+  - family-names: Xing
+    given-names: Sizhe
+  - family-names: Shi
+    given-names: Jianyang
+  - family-names: Li
+    given-names: Ziwei
+  - family-names: Shen
+    given-names: Chao
+  - family-names: Zou
+    given-names: Yi
+  - family-names: Shen
+    given-names: Li
+  - family-names: Zhang
+    given-names: Junwen
+  - family-names: Chi
+    given-names: Nan
+repository-code: "https://github.com/<organization>/<repository>"
+keywords:
+  - inverse design
+  - silicon photonics
+  - wavelength demultiplexer
+  - direct binary search
+
