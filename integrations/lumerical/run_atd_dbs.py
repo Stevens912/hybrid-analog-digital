@@ -49,6 +49,7 @@ class LumericalWDMObjective:
         self,
         template_1550: Path,
         template_2000: Path,
+        analog: np.ndarray | None = None,
         pixel_size_nm: float = 120.0,
         n_si: float = 3.46,
         n_sio2: float = 1.441,
@@ -61,7 +62,31 @@ class LumericalWDMObjective:
         self.pixel_size = pixel_size_nm * 1e-9
         self.n_si = n_si
         self.n_sio2 = n_sio2
+        self.analog = None if analog is None else np.asarray(analog, dtype=float)
+        if self.analog is not None and self.analog.shape != (150, 150):
+            raise ValueError("analog background must have shape 150 x 150 after endpoint cropping")
+        if self.analog is not None:
+            self._import_analog()
         self._create_pixels()
+
+    def _import_analog(self) -> None:
+        """Import the continuous TO permittivity as a background object."""
+
+        assert self.analog is not None
+        x = np.linspace(-1.5e-6, 1.5e-6, self.analog.shape[1])
+        y = np.linspace(-1.5e-6, 1.5e-6, self.analog.shape[0])
+        z = np.linspace(-150e-9, 150e-9, 16)
+        epsilon = np.repeat(self.analog[:, :, None], z.size, axis=2)
+        for sim in self.sims:
+            sim.switchtolayout()
+            sim.putv("hybrid_x", x)
+            sim.putv("hybrid_y", y)
+            sim.putv("hybrid_z", z)
+            sim.putv("hybrid_eps", epsilon)
+            sim.eval(
+                'addimport; set("name","hybrid_analog"); '
+                'importnk2(sqrt(hybrid_eps),hybrid_x,hybrid_y,hybrid_z);'
+            )
 
     def _create_pixels(self) -> None:
         size = 25 * self.pixel_size
@@ -82,13 +107,18 @@ class LumericalWDMObjective:
                     sim.set("index", self.n_si)
                     sim.set("override mesh order from material database", True)
                     sim.set("mesh order", 1)
+                    if self.analog is not None:
+                        sim.set("enabled", False)
 
-    def _set_pattern(self, sim: object, pattern: np.ndarray) -> None:
+    def _set_pattern(self, sim: object, pattern: np.ndarray, converted_mask: np.ndarray | None = None) -> None:
         sim.switchtolayout()
         for (row, column), state in np.ndenumerate(pattern):
             name = f"hybrid_pixel_{row:02d}_{column:02d}"
-            sim.setnamed(name, "material", "<Object defined dielectric>")
-            sim.setnamed(name, "index", self.n_si if int(state) == 0 else self.n_sio2)
+            enabled = converted_mask is None or bool(converted_mask[row, column])
+            sim.setnamed(name, "enabled", enabled)
+            if enabled:
+                sim.setnamed(name, "material", "<Object defined dielectric>")
+                sim.setnamed(name, "index", self.n_si if int(state) == 0 else self.n_sio2)
 
     @staticmethod
     def _monitor_power(sim: object, monitor_name: str) -> np.ndarray:
@@ -101,6 +131,23 @@ class LumericalWDMObjective:
             raise ValueError("LumericalWDMObjective expects a 25 x 25 binary pattern")
         self._set_pattern(self.sims[0], array)
         self._set_pattern(self.sims[1], array)
+        for sim in self.sims:
+            sim.run()
+        t1550 = self._monitor_power(self.sims[0], "fom1")
+        ct1550 = self._monitor_power(self.sims[0], "fom2")
+        t2000 = self._monitor_power(self.sims[1], "fom2")
+        ct2000 = self._monitor_power(self.sims[1], "fom1")
+        return fom2(t1550, t2000, ct1550, ct2000)
+
+    def evaluate_atd(self, pattern: np.ndarray, converted_mask: np.ndarray) -> float:
+        """Evaluate a sequential ATD candidate over the analog background."""
+
+        array = np.asarray(pattern, dtype=np.uint8)
+        mask = np.asarray(converted_mask, dtype=bool)
+        if array.shape != (25, 25) or mask.shape != array.shape:
+            raise ValueError("ATD candidates and masks must both have shape 25 x 25")
+        self._set_pattern(self.sims[0], array, mask)
+        self._set_pattern(self.sims[1], array, mask)
         for sim in self.sims:
             sim.run()
         t1550 = self._monitor_power(self.sims[0], "fom1")
@@ -160,7 +207,11 @@ def run(args: argparse.Namespace) -> Path:
     initial = load_pattern(args.initial) if args.initial else None
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
-    objective = LumericalWDMObjective(args.template_1550.resolve(), args.template_2000.resolve())
+    objective = LumericalWDMObjective(
+        args.template_1550.resolve(),
+        args.template_2000.resolve(),
+        analog=analog,
+    )
     try:
         result = run_hybrid(
             analog=analog,
@@ -172,6 +223,7 @@ def run(args: argparse.Namespace) -> Path:
             dbs_relative_threshold=args.relative_threshold,
             initial_binary=initial,
             seed=args.seed,
+            evaluate_atd=objective.evaluate_atd,
         )
     finally:
         objective.close()

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .atd import ATDResult, Objective as ATDObjective, ScanOrder, analog_to_digital
+from .atd import ATDResult, Objective as ATDObjective, ObjectiveWithMask, ScanOrder, analog_to_digital
 from .dbs import DBSResult, Objective as DBSObjective, direct_binary_search
 
 
@@ -28,6 +28,7 @@ def run_hybrid(
     dbs_relative_threshold: float = 0.005,
     initial_binary: np.ndarray | None = None,
     seed: int | None = 0,
+    evaluate_atd: ObjectiveWithMask | None = None,
 ) -> HybridResult:
     """Run sequential ATD and DBS against the same simulator callback."""
 
@@ -39,6 +40,7 @@ def run_hybrid(
         scan_order=atd_scan_order,
         initial=initial_binary,
         rng=rng,
+        evaluate_with_mask=evaluate_atd,
     )
     dbs = direct_binary_search(
         initial=atd.pattern,

@@ -31,7 +31,7 @@ The script loads the relative `WDM.lsf` in this directory, uses 21 points from 1
 
 ## ATD and DBS
 
-The ATD and DBS runner expects an analog `.npz` or `.npy` array and two templates that contain the waveguides, sources, monitors named `fom1` and `fom2`, and a valid 3-D FDTD region.
+The ATD and DBS runner expects an analog `.npz` or `.npy` array and two templates that contain the waveguides, sources, monitors named `fom1` and `fom2`, and a valid 3-D FDTD region. The analog array is imported as a continuous permittivity background. During ATD, only blocks marked as converted are overlaid by binary 120 nm rectangles. DBS then enables all binary rectangles.
 
 ```bash
 python integrations/lumerical/run_atd_dbs.py \

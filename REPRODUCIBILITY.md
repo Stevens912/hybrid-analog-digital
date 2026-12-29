@@ -9,7 +9,7 @@ This document records what can be checked from the cleaned source, what requires
 The manuscript describes a hybrid analog-digital workflow with three stages.
 
 - Topological optimization uses a 20 nm analog grid and a 100 nm filter radius.
-- Analog-to-digital conversion produces 120 nm binary pixels from the continuous design.
+- Analog-to-digital conversion produces 120 nm binary pixels from the continuous design while the unvisited region retains the analog pattern.
 - The reported reference scan is row-by-row for ATD. DBS experiments compare random, row-by-row, and column-by-column orders, with column-by-column presented as the best example.
 - The reported DBS convergence threshold is 0.5%.
 - FOM1 contains the two pass-port transmissions. FOM2 adds three times the two crosstalk terms.

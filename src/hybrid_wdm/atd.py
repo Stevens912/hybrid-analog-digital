@@ -9,6 +9,7 @@ import numpy as np
 
 ScanOrder = Literal["row-major", "column-major", "random"]
 Objective = Callable[[np.ndarray], float]
+ObjectiveWithMask = Callable[[np.ndarray, np.ndarray], float]
 
 
 @dataclass(frozen=True)
@@ -65,6 +66,7 @@ def analog_to_digital(
     scan_order: ScanOrder = "row-major",
     initial: np.ndarray | None = None,
     rng: np.random.Generator | None = None,
+    evaluate_with_mask: ObjectiveWithMask | None = None,
 ) -> ATDResult:
     """Convert a fine analog grid into coarse binary blocks.
 
@@ -76,7 +78,11 @@ def analog_to_digital(
     The analog array determines the fine-grid dimensions and block count.  The
     simulator callback remains responsible for mapping the coarse pattern into
     an electromagnetic model, which keeps this function independent of a
-    particular FDTD package.
+    particular FDTD package.  A full-wave callback can use
+    ``evaluate_with_mask`` to receive a boolean mask of blocks already
+    converted.  This preserves the continuous analog background in unvisited
+    blocks, as in the manuscript workflow.  The plain ``evaluate`` callback is
+    retained for objectives that only depend on the coarse binary pattern.
     """
 
     analog_array = np.asarray(analog, dtype=float)
@@ -94,6 +100,7 @@ def analog_to_digital(
         )
     coarse_shape = (fine_rows // block_rows, fine_columns // block_columns)
     pattern = _validate_initial(initial, coarse_shape)
+    converted = np.zeros(coarse_shape, dtype=bool)
     decisions: list[ATDDecision] = []
 
     for row, column in scan_indices(coarse_shape, scan_order, rng=rng):
@@ -101,12 +108,17 @@ def analog_to_digital(
         candidate_zero[row, column] = 0
         candidate_one = pattern.copy()
         candidate_one[row, column] = 1
-        score_zero = float(evaluate(candidate_zero))
-        score_one = float(evaluate(candidate_one))
+        if evaluate_with_mask is None:
+            score_zero = float(evaluate(candidate_zero))
+            score_one = float(evaluate(candidate_one))
+        else:
+            score_zero = float(evaluate_with_mask(candidate_zero, converted.copy()))
+            score_one = float(evaluate_with_mask(candidate_one, converted.copy()))
         if not np.isfinite(score_zero) or not np.isfinite(score_one):
             raise ValueError("evaluate returned a non-finite ATD score")
         selected = 0 if score_zero <= score_one else 1
         pattern[row, column] = selected
+        converted[row, column] = True
         decisions.append(
             ATDDecision(
                 row=row,

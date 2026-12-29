@@ -27,3 +27,23 @@ def test_random_scan_is_reproducible_with_a_seed() -> None:
     assert np.array_equal(one.pattern, two.pattern)
     assert one.decisions == two.decisions
 
+
+def test_atd_can_expose_the_converted_mask_to_a_full_wave_callback() -> None:
+    target = np.array([[0, 1], [1, 0]], dtype=np.uint8)
+    seen_masks = []
+
+    def objective(pattern: np.ndarray, converted: np.ndarray) -> float:
+        seen_masks.append(converted.copy())
+        return float(np.sum(pattern != target))
+
+    result = analog_to_digital(
+        analog=np.zeros((4, 4)),
+        evaluate=lambda pattern: float(np.sum(pattern != target)),
+        evaluate_with_mask=objective,
+        block_shape=(2, 2),
+    )
+    assert np.array_equal(result.pattern, target)
+    assert len(seen_masks) == 8
+    assert np.array_equal(seen_masks[0], np.zeros((2, 2), dtype=bool))
+    assert int(np.sum(seen_masks[-1])) == 3
+
