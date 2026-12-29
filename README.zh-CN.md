@@ -1,8 +1,23 @@
 # Hybrid Analog-Digital 光子器件逆向设计
 
+[![CI](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml/badge.svg)](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+
 这个发布版把原始研究归档中的核心算法整理成可拓展的 Python 包，覆盖连续图案到二值像素的模拟-数字转换（ATD）、直接二值搜索（DBS）、目标函数回调、指标计算以及一个不依赖商业软件的离线冒烟测试。核心 ATD、DBS 和 pipeline 不绑定某一种器件，论文中的双波段波分复用器只是一个参考案例。
 
+模拟器无关的核心包支持 Python 3.10 及以上版本，运行时只依赖 NumPy。
+
 ## 运行离线示例
+
+直接从 GitHub 安装并运行示例。
+
+```powershell
+python -m pip install "git+https://github.com/Stevens912/hybrid-analog-digital.git"
+hybrid-analog-digital-demo
+```
+
+如果需要开发代码，可以从仓库目录执行可编辑安装。
+如果 Windows 提示找不到命令，可以运行 `python -m hybrid_analog_digital.demo`，或者把 Python 的 `Scripts` 目录加入 `PATH`。
 
 ```powershell
 python -m venv .venv
@@ -12,7 +27,45 @@ python examples/offline_demo.py
 python -m pytest
 ```
 
-示例使用确定性的替代目标函数来检查代码逻辑和数据流。它不会替代三维电磁仿真，也不会重新产生论文中的实验结果。
+示例使用确定性的替代目标函数来检查代码逻辑和数据流。它不会替代三维电磁仿真，也不会重新产生论文中的实验结果。源代码目录下也可以运行 `python examples/offline_demo.py`。
+
+## 接入自己的器件目标函数
+
+核心接口只要求提供连续模拟图案、模拟网格到二值像素的块大小，以及一个目标函数回调。回调接收二维 0/1 图案并返回有限标量，数值越小越好。
+
+```python
+import numpy as np
+from hybrid_analog_digital import run_hybrid
+
+target = np.array([[0, 1], [1, 0]], dtype=np.uint8)
+analog = np.repeat(np.repeat(target, 2, axis=0), 2, axis=1).astype(float)
+
+def objective(pattern):
+    return float(np.mean((pattern - target) ** 2))
+
+result = run_hybrid(
+    analog=analog,
+    evaluate=objective,
+    block_shape=(2, 2),
+    dbs_max_sweeps=4,
+    seed=0,
+)
+binary_pattern = result.dbs.solution
+```
+
+完整的小例子见 [`examples/minimal_custom_objective.py`](examples/minimal_custom_objective.py)。
+
+`result.atd.pattern` 是 ATD 完成后的二值图案。`result.dbs.solution` 是 DBS 输出的最终图案。`result.dbs.sweeps` 保存每轮代价、接受翻转数量和收敛信息。
+
+## 常用接口
+
+| 用途 | 导入方式 |
+| --- | --- |
+| ATD 加 DBS 主流程 | `from hybrid_analog_digital import run_hybrid` |
+| 单独运行 ATD | `from hybrid_analog_digital import analog_to_digital` |
+| 单独运行 DBS | `from hybrid_analog_digital import direct_binary_search` |
+| 论文 FOM1 和 FOM2 | `from hybrid_analog_digital import fom1, fom2` |
+| 图案读写 | `from hybrid_analog_digital import load_pattern, save_pattern_csv, save_pattern_npy` |
 
 ## 论文算法主线
 

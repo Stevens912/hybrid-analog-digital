@@ -9,6 +9,14 @@ This directory provides the full-wave entry points for the paper's dual-band dev
 - Two local FSP templates for the 1550 nm and 2000 nm bands
 - Enough memory and licensed solver capacity for repeated 3-D simulations
 
+Install the repository package before running either entry point.
+
+```bash
+python -m pip install -e ".[dev]"
+python integrations/lumerical/topology_optimize.py --help
+python integrations/lumerical/run_atd_dbs.py --help
+```
+
 Set the API path before starting a run.
 
 ```powershell
@@ -51,4 +59,6 @@ Some legacy topology files contain a 151 x 151 endpoint-extended array for a nom
 The Lumerical adapter reports a scalar FOM2 for the paper example. Recompute the spectra from the monitor arrays before quoting insertion loss, crosstalk, bandwidth, or fabrication robustness. Check the sign convention of the monitor transmission on the installed Lumerical version. The adapter converts a consistently negative monitor array to positive power, then applies the equations in `hybrid_analog_digital.metrics`.
 
 The FSP templates are deliberately external to this release. Keep a checksum and the Lumerical version with every full-wave run.
+
+The binary-state convention in the reference runner is `0` for silicon and `1` for silica. Keep that convention consistent with the material definitions in both FSP templates.
 

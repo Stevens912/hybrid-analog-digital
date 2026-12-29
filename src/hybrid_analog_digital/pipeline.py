@@ -31,7 +31,14 @@ def run_hybrid(
     seed: int | None = 0,
     evaluate_atd: ObjectiveWithMask | None = None,
 ) -> HybridResult:
-    """Run sequential ATD and DBS against the same simulator callback."""
+    """Run sequential ATD and DBS against the same simulator callback.
+
+    ``evaluate`` must return a finite scalar cost where lower is better. The
+    analog array is partitioned into ``block_shape`` blocks, so both analog
+    dimensions must be divisible by the corresponding block dimension. When a
+    full-wave objective needs the unconverted analog background during ATD,
+    pass a two-argument callback through ``evaluate_atd``.
+    """
 
     rng = np.random.default_rng(seed)
     atd = analog_to_digital(

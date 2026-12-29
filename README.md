@@ -1,6 +1,12 @@
 # Hybrid Analog-Digital Inverse Design
 
+[![CI](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml/badge.svg)](https://github.com/Stevens912/hybrid-analog-digital/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1109%2FJLT.2024.3386668-blue.svg)](https://doi.org/10.1109/JLT.2024.3386668)
+
 Reusable Python components for a hybrid analog-digital inverse-design workflow. The core accepts a simulator-defined objective, so the same ATD and DBS stages can be applied to wavelength filters, splitters, mode converters, polarization devices, and other binary photonic structures. The supplied paper case is a compact silicon wavelength (de)multiplexer for the 1.55 and 2 um bands.
+
+The simulator-independent package supports Python 3.10 and newer. NumPy is the only runtime dependency.
 
 The release has two execution levels.
 
@@ -10,6 +16,18 @@ The release has two execution levels.
 The software-only path is a deterministic smoke test. Its surrogate objective checks the implementation and the data flow. It does not establish an electromagnetic result.
 
 ## Quick start
+
+Install the latest repository version directly from GitHub.
+
+```bash
+python -m pip install "git+https://github.com/Stevens912/hybrid-analog-digital.git"
+hybrid-analog-digital-demo
+```
+
+The installed demo is a deterministic software-only smoke test. It writes a final binary pattern and `metrics.json` under `outputs/offline_demo`.
+If Windows reports that the command is not found, run `python -m hybrid_analog_digital.demo` or add the Python `Scripts` directory to `PATH`.
+
+For development from a clone, use an editable install.
 
 ```bash
 python -m venv .venv
@@ -23,7 +41,46 @@ python examples/offline_demo.py
 python -m pytest
 ```
 
-The demo writes `outputs/offline_demo/final_pattern.csv`, a NumPy copy of the pattern, and `metrics.json`.
+The source-checkout demo is also available as `python examples/offline_demo.py`.
+
+## Use a custom objective
+
+The reusable API only needs three inputs. Provide a continuous analog array, a block size that maps it to binary pixels, and an objective callback. The callback receives a two-dimensional binary array and returns a finite scalar where lower is better.
+
+```python
+import numpy as np
+from hybrid_analog_digital import run_hybrid
+
+target = np.array([[0, 1], [1, 0]], dtype=np.uint8)
+analog = np.repeat(np.repeat(target, 2, axis=0), 2, axis=1).astype(float)
+
+def objective(pattern):
+    return float(np.mean((pattern - target) ** 2))
+
+result = run_hybrid(
+    analog=analog,
+    evaluate=objective,
+    block_shape=(2, 2),
+    dbs_max_sweeps=4,
+    seed=0,
+)
+binary_pattern = result.dbs.solution
+```
+
+The same example is available as [`examples/minimal_custom_objective.py`](examples/minimal_custom_objective.py).
+
+`result.atd.pattern` is the binary pattern after analog-to-digital conversion. `result.dbs.solution` is the final DBS pattern. `result.dbs.sweeps` contains per-sweep costs, accepted flips, and convergence information.
+
+## API map
+
+| Need | Import |
+| --- | --- |
+| Hybrid ATD plus DBS | `from hybrid_analog_digital import run_hybrid` |
+| Standalone ATD | `from hybrid_analog_digital import analog_to_digital` |
+| Standalone DBS | `from hybrid_analog_digital import direct_binary_search` |
+| Paper FOM1 and FOM2 | `from hybrid_analog_digital import fom1, fom2` |
+| Pattern loading and saving | `from hybrid_analog_digital import load_pattern, save_pattern_csv, save_pattern_npy` |
+| Offline smoke-test objective | `from hybrid_analog_digital import SurrogateDeviceObjective` |
 
 ## Algorithm
 
