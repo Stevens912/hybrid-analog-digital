@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -21,12 +22,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
-    subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider"], cwd=ROOT, check=True)
+    environment = os.environ.copy()
+    source_path = str(ROOT / "src")
+    environment["PYTHONPATH"] = source_path + os.pathsep + environment.get("PYTHONPATH", "")
+    subprocess.run(
+        [sys.executable, "-m", "pytest", "-p", "no:cacheprovider"],
+        cwd=ROOT,
+        check=True,
+        env=environment,
+    )
     output_dir = Path(tempfile.mkdtemp(prefix="hybrid_wdm_validation_"))
     subprocess.run(
         [sys.executable, "examples/offline_demo.py", "--output-dir", str(output_dir), "--max-sweeps", "8"],
         cwd=ROOT,
         check=True,
+        env=environment,
     )
     pattern = output_dir / "final_pattern.csv"
     metrics = output_dir / "metrics.json"
